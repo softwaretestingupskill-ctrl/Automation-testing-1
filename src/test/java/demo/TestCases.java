@@ -183,7 +183,7 @@ public void testCase03() {
         throw new RuntimeException("Could not click on rating checkbox after retries");
     }
 
-    System.out.println("Top 5 Coffee Mugs by reviews:");
+    System.out.println("Top 5 Coffee Mugs (4★ & above) by reviews:");
 
     List<WebElement> products = wait.until(
         ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//div[@class='DOjaWF gdgoEp']")));
@@ -217,7 +217,7 @@ public void testCase03() {
     // Print top 5
     for (int i = 0; i < Math.min(5, productList.size()); i++) {
         ProductInfo p = productList.get(i);
-        System.out.println(p.title + " Image: " + p.imgUrl + "Reviews: " + p.reviews);
+        System.out.println(p.title + " — Image: " + p.imgUrl + " — Reviews: " + p.reviews);
     }
 }
 }
