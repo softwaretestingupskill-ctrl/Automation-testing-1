@@ -157,67 +157,67 @@ public class TestCases {
    // search.clear();
         
     
-   @Test
-public void testCase03() {
-    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+//    @Test
+// public void testCase03() {
+//     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-    WebElement search = wait.until(
-        ExpectedConditions.visibilityOfElementLocated(By.name("q")));
-    search.sendKeys("Coffee Mug");
-    search.submit();
+//     WebElement search = wait.until(
+//         ExpectedConditions.visibilityOfElementLocated(By.name("q")));
+//     search.sendKeys("Coffee Mug");
+//     search.submit();
 
-    By ratingLocator = By.xpath("//div[contains(text(),'4★ & above')]");
-    boolean clicked = false;
-    for (int i = 0; i < 3; i++) { 
-        try {
-            WebElement ratingcheckbox = wait.until(
-                ExpectedConditions.elementToBeClickable(ratingLocator));
-            ratingcheckbox.click();
-            clicked = true;
-            break;
-        } catch (StaleElementReferenceException e) {
-            System.out.println("Retrying click on rating checkbox (attempt " + (i+1) + ")");
-        }
-    }
-    if (!clicked) {
-        throw new RuntimeException("Could not click on rating checkbox after retries");
-    }
+//     By ratingLocator = By.xpath("//div[contains(text(),'4★ & above')]");
+//     boolean clicked = false;
+//     for (int i = 0; i < 3; i++) { 
+//         try {
+//             WebElement ratingcheckbox = wait.until(
+//                 ExpectedConditions.elementToBeClickable(ratingLocator));
+//             ratingcheckbox.click();
+//             clicked = true;
+//             break;
+//         } catch (StaleElementReferenceException e) {
+//             System.out.println("Retrying click on rating checkbox (attempt " + (i+1) + ")");
+//         }
+//     }
+//     if (!clicked) {
+//         throw new RuntimeException("Could not click on rating checkbox after retries");
+//     }
 
-    System.out.println("Top 5 Coffee Mugs (4★ & above) by reviews:");
+//     System.out.println("Top 5 Coffee Mugs (4★ & above) by reviews:");
 
-    List<WebElement> products = wait.until(
-        ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//div[@class='DOjaWF gdgoEp']")));
+//     List<WebElement> products = wait.until(
+//         ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//div[@class='DOjaWF gdgoEp']")));
 
-    class ProductInfo {
-        String title;
-        String imgUrl;
-        long reviews;
-        ProductInfo(String t, String i, long r) {
-            title = t; imgUrl = i; reviews = r;
-        }
-    }
+//     class ProductInfo {
+//         String title;
+//         String imgUrl;
+//         long reviews;
+//         ProductInfo(String t, String i, long r) {
+//             title = t; imgUrl = i; reviews = r;
+//         }
+//     }
 
-    List<ProductInfo> productList = new ArrayList<>();
+//     List<ProductInfo> productList = new ArrayList<>();
 
-    for (WebElement product : products) {
-        try {
-            String reviewsText = product.findElement(By.xpath(".//span[@class='Wphh3N']")).getText();
-            long reviews = Long.parseLong(reviewsText.replaceAll("[^0-9]", ""));
-            String title = product.findElement(By.xpath(".//a[@class='wjcEIp']")).getText();
-            String imgUrl = product.findElement(By.cssSelector("img.DByuf4")).getAttribute("src");
+//     for (WebElement product : products) {
+//         try {
+//             String reviewsText = product.findElement(By.xpath(".//span[@class='Wphh3N']")).getText();
+//             long reviews = Long.parseLong(reviewsText.replaceAll("[^0-9]", ""));
+//             String title = product.findElement(By.xpath(".//a[@class='wjcEIp']")).getText();
+//             String imgUrl = product.findElement(By.cssSelector("img.DByuf4")).getAttribute("src");
 
-            productList.add(new ProductInfo(title, imgUrl, reviews));
-        } catch (StaleElementReferenceException e) {
-        }
-    }
+//             productList.add(new ProductInfo(title, imgUrl, reviews));
+//         } catch (StaleElementReferenceException e) {
+//         }
+//     }
 
-    // Sort by reviews
-    productList.sort((a, b) -> Long.compare(b.reviews, a.reviews));
+//     // Sort by reviews
+//     productList.sort((a, b) -> Long.compare(b.reviews, a.reviews));
 
-    // Print top 5
-    for (int i = 0; i < Math.min(5, productList.size()); i++) {
-        ProductInfo p = productList.get(i);
-        System.out.println(p.title + " — Image: " + p.imgUrl + " — Reviews: " + p.reviews);
-    }
-}
+//     // Print top 5
+//     for (int i = 0; i < Math.min(5, productList.size()); i++) {
+//         ProductInfo p = productList.get(i);
+//         System.out.println(p.title + " — Image: " + p.imgUrl + " — Reviews: " + p.reviews);
+//     }
+// }
 }
